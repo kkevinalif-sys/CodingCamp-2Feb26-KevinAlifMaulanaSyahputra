@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tasks"></i> My To-Do List</h1>
+            <p class="subtitle">Organize your tasks efficiently</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Add New Task</h2>
+                <form id="todo-form">
+                    <div class="form-group">
+                        <label for="task-input"><i class="fas fa-pencil-alt"></i> Task Description</label>
+                        <input type="text" id="task-input" placeholder="Enter your task here..." maxlength="100">
+                        <div class="error-message" id="task-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date-input"><i class="fas fa-calendar-alt"></i> Due Date</label>
+                        <input type="date" id="date-input">
+                        <div class="error-message" id="date-error"></div>
+                    </div>
+                    
+                    <button type="submit" id="add-btn">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </form>
+            </section>
+
+            <section class="filter-section">
+                <h2>Filter Tasks</h2>
+                <div class="filter-options">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                    <button class="filter-btn" data-filter="today">Today</button>
+                    <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search tasks...">
+                </div>
+            </section>
+
+            <section class="tasks-section">
+                <div class="tasks-header">
+                    <h2>Your Tasks</h2>
+                    <div class="task-count">
+                        <span id="total-count">0</span> tasks total
+                        <span id="pending-count">0</span> pending
+                    </div>
+                </div>
+                
+                <div class="tasks-container">
+                    <ul id="todo-list">
+                        <!-- Tasks will be added here dynamically -->
+                        <li class="no-tasks">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>No tasks yet. Add your first task above!</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="tasks-footer">
+                    <button id="clear-completed-btn">
+                        <i class="fas fa-trash-alt"></i> Clear Completed Tasks
+                    </button>
+                    <button id="clear-all-btn" class="danger">
+                        <i class="fas fa-broom"></i> Clear All Tasks
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>To-Do List App &copy; 2025 | Created for Coding Camp Assignment</p>
+            <p class="instructions">Click on a task to mark as complete/incomplete. Tasks with past due dates are highlighted in red.</p>
+        </footer>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Delete</h3>
+            <p id="modal-message">Are you sure you want to delete this task?</p>
+            <div class="modal-actions">
+                <button id="modal-cancel">Cancel</button>
+                <button id="modal-confirm" class="danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+    <h1>Hello, World!</h1>
+    <p>This is a simpel HTML document.</p>
+</body>
+
+</html>
